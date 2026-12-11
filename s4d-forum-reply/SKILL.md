@@ -1,0 +1,41 @@
+---
+name: s4d-forum-reply
+description: Use when Ross shares a community.spotify.com thread link (Spotify for Developers / S4D or other forum boards) or pastes a developer's question and wants a reply drafted, typed into the thread in his Chrome, or the thread tidied (split comments into own threads, move replies, delete duplicates). Triggers - a forum thread link, "draft a reply", "follow on response", "split them off", "put it in my browser".
+---
+
+# S4D forum reply
+
+Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross always clicks Post himself.**
+
+## 1. Read first
+- A thread link from Ross usually means a follow-up: read every comment before drafting (API: `GET /comments?discussionID=<id>&expand=insertUser`, token `$VANILLA_TOKEN_FORUM` from ~/.bashrc, header `User-Agent: curl/8.5.0`).
+- Terms and Policy copies: `~/notes/s4d-terms/` (policy.txt, terms.txt). Quote the section that decides it.
+
+## 2. Draft (Ross's rules)
+- Short and direct, but not cold. Answer the deciding point, then stop. Don't list what the docs don't cover, and don't invite back-and-forth.
+- Pre-approval questions: "We can't pre-approve apps through the community, but based on what you've described…"
+- On a no: "I understand this may not be the answer you were hoping for…". Close with "Thanks again for reaching out." Never "good luck".
+- Never write "you can". Ask the user to take the action, not Ross.
+- If the comment was split out of another thread, open by saying it was moved so it gets a proper answer.
+- Show the draft in chat (code block) first.
+
+## 3. Place it in Ross's Chrome (when asked, or offer)
+```bash
+node ~/.claude/skills/s4d-forum-reply/scripts/type-reply.mjs <thread-url> <body.txt> <username>
+```
+- body.txt holds the body without the greeting. The script types "Hi @username," as a **real mention** using the picker. Plain "@name" text does not notify.
+- It never clicks Post Comment and never saves a draft. Read the screenshot to check.
+- `NO_EDITOR` means Ross is signed out. Open https://spotify.okta.com/app/spotify_buildkitespotifycommunity_1/exk1dz8ydvg2wCYKD1t8/sso/saml?fromHome=true in his Chrome and **ask Ross to sign in**. Never type credentials.
+- Chrome bridge details: memory `chrome-debug-bridge.md`.
+
+## 4. Tidy a thread (live changes: list them and get Ross's yes first)
+```bash
+S=~/.claude/skills/s4d-forum-reply/scripts/hlv.sh
+$S split <commentID> "<clear title>"      # own S4D thread, poster becomes author (Setlist method)
+$S move <commentID> <targetDiscussionID>   # e.g. a reply that belongs with a split comment
+$S delete <commentID>                      # duplicates only
+```
+- S4D (category 246) only accepts `help-question`. Splits leave HLV's placeholder as the opening post, with the comment as the first reply.
+- Nobody is notified when a comment moves: tag them in the reply.
+- Never resend the rendered body from a plain GET as rich2. That breaks the post. `move` uses `/edit` and checks for this.
+- Afterwards, offer: a Slack draft splitting the new threads between Ross and Albin (DM D0BS589D2DU; Business tier/KYB → Albin, policy/use case → Ross), and a short reply in the original thread listing what changed.
