@@ -33,7 +33,7 @@ if (mention) {
   else { for (let k = 0; k < i; k++) await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(400); await p.keyboard.type(','); }
   await p.keyboard.press('Enter');
 }
-const lines = fs.readFileSync(file, 'utf8').replace(/\s+$/, '').split('\n');
+const lines = fs.readFileSync(file, 'utf8').replace(/\s+$/, '').split('\n').filter(l => l.trim()); // each Enter is already a spaced paragraph; blank lines would double the gap
 // URL lines are typed with a trailing space so the editor autolinks them (insertText leaves plain text).
 for (let i = 0; i < lines.length; i++) {
   if (/https?:\/\//.test(lines[i])) { await p.keyboard.type(lines[i] + ' ', { delay: 20 }); await p.waitForTimeout(300); }
