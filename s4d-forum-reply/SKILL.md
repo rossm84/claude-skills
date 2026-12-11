@@ -26,6 +26,7 @@ Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross a
 NEW_WINDOW=1 SHOT=/path/shot.png node ~/.claude/skills/s4d-forum-reply/scripts/type-reply.mjs <thread-url> <body.txt> <username>   # NEW_WINDOW: own window (several replies at once)
 ```
 - body.txt holds the body without the greeting. The script types "Hi @username," as a **real mention** using the picker. Plain "@name" text does not notify.
+- Links must be clickable (Ross, 11 Dec): put each URL on its own line in body.txt. The script types URL lines with a trailing space so HLV autolinks them as link cards, and clears the box before typing. Check the `links:` count it prints.
 - It never clicks Post Comment and never saves a draft. Read the screenshot to check.
 - `NO_EDITOR` means Ross is signed out. Open https://spotify.okta.com/app/spotify_buildkitespotifycommunity_1/exk1dz8ydvg2wCYKD1t8/sso/saml?fromHome=true in his Chrome and **ask Ross to sign in**. Never type credentials.
 - Chrome bridge details: memory `chrome-debug-bridge.md`.

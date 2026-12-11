@@ -20,6 +20,10 @@ if (process.env.NEW_WINDOW) {   // own window so Ross can see several replies si
 const ed = p.locator('[contenteditable="true"]').last();
 if (!(await ed.count())) { console.log('NO_EDITOR: probably signed out'); await b.close(); process.exit(2); }
 await ed.scrollIntoViewIfNeeded(); await ed.click(); await p.waitForTimeout(400);
+// Clear anything already in the box (one Ctrl+A only selects a paragraph in Slate).
+for (let t = 0; t < 15 && ((await ed.innerText()).trim() || await ed.locator('a').count()); t++) {
+  await p.keyboard.press('Control+End'); await p.keyboard.press('Control+Shift+Home'); await p.keyboard.press('Backspace'); await p.waitForTimeout(150);
+}
 if (mention) {
   await p.keyboard.type('Hi @' + mention.slice(0, Math.max(4, mention.length - 3)), { delay: 120 });
   await p.waitForTimeout(2500);
@@ -30,9 +34,14 @@ if (mention) {
   await p.keyboard.press('Enter');
 }
 const lines = fs.readFileSync(file, 'utf8').replace(/\s+$/, '').split('\n');
-for (let i = 0; i < lines.length; i++) { if (lines[i]) await p.keyboard.insertText(lines[i]); if (i < lines.length - 1) await p.keyboard.press('Enter'); }
+// URL lines are typed with a trailing space so the editor autolinks them (insertText leaves plain text).
+for (let i = 0; i < lines.length; i++) {
+  if (/https?:\/\//.test(lines[i])) { await p.keyboard.type(lines[i] + ' ', { delay: 20 }); await p.waitForTimeout(300); }
+  else if (lines[i]) await p.keyboard.insertText(lines[i]);
+  if (i < lines.length - 1) await p.keyboard.press('Enter');
+}
 await p.waitForTimeout(800);
 const shot = process.env.SHOT || '/tmp/s4d-reply.png';
 await p.screenshot({ path: shot });
-console.log('TYPED. mention link:', await ed.locator('a.atMention').count(), 'screenshot:', shot);
+console.log('TYPED. mention link:', await ed.locator('a.atMention').count(), 'links:', await ed.locator('a[href^="http"]:not(.atMention)').count(), 'screenshot:', shot);
 await b.close();
