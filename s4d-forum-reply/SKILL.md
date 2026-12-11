@@ -16,8 +16,10 @@ Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross a
 - Pre-approval questions: "We can't pre-approve apps through the community, but based on what you've described…"
 - On a no: "I understand this may not be the answer you were hoping for…". Close with "Thanks again for reaching out." Never "good luck".
 - Never write "you can". Ask the user to take the action, not Ross.
+- Never signal approval ("sounds fine", "is a Non-Streaming SDA so it can be sold"). State the rule that decides it and leave the user to apply it. (Ross, 11 Dec)
 - If the comment was split out of another thread, open by saying it was moved so it gets a proper answer.
 - Show the draft in chat (code block) first.
+- To redo a reply already typed: clear the editor fully first (repeat Ctrl+End, Ctrl+Shift+Home, Backspace until innerText is empty). A single Ctrl+A only selects one paragraph in HLV's editor.
 
 ## 3. Place it in Ross's Chrome (when asked, or offer)
 ```bash
