@@ -10,8 +10,13 @@ const [url, file, mention] = process.argv.slice(2);
 const gw = execSync("ip route | awk '/default/{print $3}'").toString().trim();
 const v = await (await fetch(`http://${gw}:9224/json/version`, { headers: { Host: 'localhost' } })).json();
 const b = await chromium.connectOverCDP(v.webSocketDebuggerUrl.replace(/ws:\/\/[^/]+/, `ws://${gw}:9224`), { headers: { Host: 'localhost' } });
-const p = await b.contexts()[0].newPage();
-await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000);
+let p;
+if (process.env.NEW_WINDOW) {   // own window so Ross can see several replies side by side
+  const s = await b.newBrowserCDPSession();
+  await s.send('Target.createTarget', { url, newWindow: true });
+  for (let t = 0; t < 20 && !p; t++) { await new Promise(r => setTimeout(r, 500)); p = b.contexts()[0].pages().find(x => x.url().includes(url.split('/discussion/')[1].split('/')[0])); }
+  await p.waitForLoadState('domcontentloaded'); await p.waitForTimeout(4000);
+} else { p = await b.contexts()[0].newPage(); await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); }
 const ed = p.locator('[contenteditable="true"]').last();
 if (!(await ed.count())) { console.log('NO_EDITOR: probably signed out'); await b.close(); process.exit(2); }
 await ed.scrollIntoViewIfNeeded(); await ed.click(); await p.waitForTimeout(400);

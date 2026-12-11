@@ -21,7 +21,7 @@ Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross a
 
 ## 3. Place it in Ross's Chrome (when asked, or offer)
 ```bash
-node ~/.claude/skills/s4d-forum-reply/scripts/type-reply.mjs <thread-url> <body.txt> <username>
+NEW_WINDOW=1 SHOT=/path/shot.png node ~/.claude/skills/s4d-forum-reply/scripts/type-reply.mjs <thread-url> <body.txt> <username>   # NEW_WINDOW: own window (several replies at once)
 ```
 - body.txt holds the body without the greeting. The script types "Hi @username," as a **real mention** using the picker. Plain "@name" text does not notify.
 - It never clicks Post Comment and never saves a draft. Read the screenshot to check.
