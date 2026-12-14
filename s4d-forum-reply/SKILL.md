@@ -18,6 +18,7 @@ Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross a
 - Never write "you can". Ask the user to take the action, not Ross.
 - Never signal approval ("sounds fine", "is a Non-Streaming SDA so it can be sold"). State the rule that decides it and leave the user to apply it. (Ross, 11 Dec)
 - If the comment was split out of another thread, open by saying it was moved so it gets a proper answer.
+- Follow-ons (Ross, 14 Dec): if the thread already has a reply from ThePodFather, treat the request as a follow-on. Answer only the new question. Don't repeat "we can't pre-approve" or anything else already said, and don't add the Terms/Policy/Web API doc links again.
 - Show the draft in chat (code block) first.
 - To redo a reply already typed: clear the editor fully first (repeat Ctrl+End, Ctrl+Shift+Home, Backspace until innerText is empty). A single Ctrl+A only selects one paragraph in HLV's editor.
 
