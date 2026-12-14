@@ -21,6 +21,7 @@ Ross posts as ThePodFather. You draft, place the text and tidy threads. **Ross a
 - If the comment was split out of another thread, open by saying it was moved so it gets a proper answer.
 - Follow-ons (Ross, 14 Dec): if the thread already has a reply from ThePodFather, treat the request as a follow-on. Answer only the new question. Don't repeat "we can't pre-approve" or anything else already said, and don't add the Terms/Policy/Web API doc links again.
 - Feature requests (Ross, 14 Dec): say we'll record it as feedback on something they'd like to see introduced, e.g. "We'll record this as feedback on something you'd like to see introduced." Don't say it's been passed to a team, and don't promise changes or timelines.
+- Partnership requests (Ross, 14 Dec): "We aren't able to comment on or arrange partnerships with third parties through the community." Then quote the Policy section that decides the use case. No contacts, forms, Newsroom/blog pointers or "not possible in the future" lines. Old Hubo Google Form link is dead; never reuse.
 - Show the draft in chat (code block) first.
 - To redo a reply already typed: clear the editor fully first (repeat Ctrl+End, Ctrl+Shift+Home, Backspace until innerText is empty). A single Ctrl+A only selects one paragraph in HLV's editor.
 
