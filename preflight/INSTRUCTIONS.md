@@ -336,6 +336,11 @@ reached (e.g. headless runs without that connector), say "not checked" for it, n
 3. **Jira and Groove:** Jira issues assigned to Ross or updated since the last run (Atlassian MCP
    `searchJiraIssuesUsingJql`, e.g. `assignee = currentUser() AND updated >= -1d`), plus S4D/DoD health updates due
    this week in Groove and any blockers.
+   **Always also run a due-date query, whatever was updated:** `project = CPM AND (assignee = currentUser() OR
+   reporter = currentUser()) AND statusCategory != Done AND (duedate <= 2d OR summary ~ "due")` and read each
+   summary for a "due <date>" in the title. List overdue and due today/tomorrow at the TOP of the briefing as
+   "Due / missed" (an untouched ticket with a due date is exactly what gets missed: CPM-825, 17 Dec 2026).
+   In SunDown, list what's due tomorrow.
 4. **Community site:** HLV and community.spotify.com up (curl the homepage and an API path, status 200), certificate
    expiry (`echo | openssl s_client -connect community.spotify.com:443 2>/dev/null | openssl x509 -noout -enddate`;
    flag under 30 days), and Ongoing Issues that changed (HLV API, category Ongoing Issues).
