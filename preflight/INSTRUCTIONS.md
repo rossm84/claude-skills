@@ -352,6 +352,12 @@ reached (e.g. headless runs without that connector), say "not checked" for it, n
    Chrome (billing account 01EB05-B1778F-D20612, read-only) and report month-to-date, forecast and any jump over 25%.
 8. **Follow-ups owed to Ross:** things others promised him (Slack/Gmail/meeting notes: "I'll send…", "by Friday")
    that are now overdue, with who and where.
+9. **Google Docs/Sheets/Slides notifications:** Gmail `from:comments-noreply@docs.google.com newer_than:14d` (and
+   `"mentioned you" OR "assigned you an action item"`, which also arrive "via community@"). For each, open the doc's
+   comments (Drive `list_comments`) and list every UNRESOLVED comment that @-mentions Ross or is assigned to him, with
+   doc link, who, what's asked and any due date (in the comment or the linked meeting notes). Skip resolved ones and
+   ones Ross already replied to. Put anything with a date in the next 7 days, or overdue, under "Due / missed" at the
+   top; offer a calendar hold for dated asks. (Ross, 17 Dec 2026: the Pulse and Bi-annual tags were missed.)
 
 ### Step 3: Google Doc action items
 
