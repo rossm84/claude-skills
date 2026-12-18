@@ -1,6 +1,6 @@
 ---
 name: khoros-community-search
-description: Use when the user wants to search the Spotify Community, find threads, check board activity, analyze community sentiment, or pull data from Khoros. Use when user mentions community posts, threads, boards, or community topics. No setup required — uses deployed API.
+description: Legacy reference for the old Khoros-era community search API (Khoros API removed Sep 2026; community.spotify.com is on Higher Logic Vanilla). Use only when working with archived Khoros exports or old export-API code, not for live community searches.
 ---
 
 # Querying the Spotify Community

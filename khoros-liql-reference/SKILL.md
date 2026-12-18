@@ -1,6 +1,6 @@
 ---
 name: khoros-liql-reference
-description: Use when building or modifying Khoros Community API integrations. Use when writing LiQL queries, debugging Khoros authentication, handling Khoros API errors, or working with community-export-api main.py. Use when encountering 502s, rate limits, or missing author data from Khoros.
+description: Legacy reference for Khoros LiQL queries and Khoros API errors (Khoros API removed Sep 2026). Use only for archived Khoros data or removing leftover Khoros code from community-export-api; live community work uses the HLV API v2.
 ---
 
 # Khoros LiQL Reference
