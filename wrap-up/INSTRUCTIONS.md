@@ -407,6 +407,13 @@ reached (e.g. headless runs without that connector), say "not checked" for it, n
 3. **Jira and Groove:** Jira issues assigned to Ross or updated since the last run (Atlassian MCP
    `searchJiraIssuesUsingJql`, e.g. `assignee = currentUser() AND updated >= -1d`), plus S4D/DoD health updates due
    this week in Groove and any blockers.
+   **Jira notifications (Ross, 18 Dec 2026):** what other people did on Ross's tickets since the last run, the
+   things Jira would notify him about. Query `(assignee = currentUser() OR reporter = currentUser() OR watcher =
+   currentUser() OR comment ~ currentUser()) AND updated >= "<last run>"` with `fields: ["comment", "changelog"]`,
+   then keep only entries whose author is not Ross: new comments (one-line gist), @mentions of Ross (flag these
+   first), status changes, assignments to Ross, and due-date or sprint changes. Group by ticket, newest first,
+   and say which need a reply. Skip bot/automation noise unless it changes status or assignee. If the Atlassian
+   MCP isn't available (scheduled runs), write "Jira notifications: not checked".
 4. **Community site:** HLV and community.spotify.com up (curl the homepage and an API path, status 200), certificate
    expiry (`echo | openssl s_client -connect community.spotify.com:443 2>/dev/null | openssl x509 -noout -enddate`;
    flag under 30 days), and Ongoing Issues that changed (HLV API, category Ongoing Issues).
