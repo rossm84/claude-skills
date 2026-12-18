@@ -10,6 +10,8 @@ description: Use before handing Ross any video draft (Wrapped shorts, event high
 It must exit 0 (export spec, A/V drift, loudness, dead air, doubled or banned words, names, cards over faces, cuts inside words).
 Easiest: `vtk/review_all.py DRAFT.mp4 --project ... --voice ... --ass ...` runs preflight + this review into one must-fix list. Then write `vtk/critique.py` for the version. Sign-off stages (words, stills, demo) come before any final render.
 
+After EVERY iteration (Ross, 18 Dec): preflight + review_all (Gemini), then `vtk.review_pack VIDEO DIR` and one agent writing persona reviews (Gen Z scroller, corporate-humour millennial, Spotify comms/brand, CS/Community teammate, Community Star, generic employee-creator programme lead; never a real named person). Skip the persona agent for tiny tweaks. Verify every claim against frames before relaying: 1 fps sheets miss word-timed cards and Gemini often invents missing captions/cards/music.
+
 Run on every draft **before** telling Ross it's ready. Fix the "must" items and re-run; he should only ever catch taste issues.
 
 ```bash
