@@ -5,6 +5,11 @@ description: Use before handing Ross any video draft (Wrapped shorts, event high
 
 # Video review
 
+**First run the toolkit gate** (`~/community-video/vtk/README.md`, rules in `~/community-video/RULES.md`):
+`~/community-video/tools-venv/bin/python ~/community-video/vtk/preflight.py DRAFT.mp4 --project P/project.yaml --voice VOICE --ass CAPS.ass [--final]`.
+It must exit 0 (export spec, A/V drift, loudness, dead air, doubled or banned words, names, cards over faces, cuts inside words).
+Then run this review, and write `vtk/critique.py` for the version. Sign-off stages (words, stills, demo) come before any final render.
+
 Run on every draft **before** telling Ross it's ready. Fix the "must" items and re-run; he should only ever catch taste issues.
 
 ```bash
