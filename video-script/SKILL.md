@@ -31,3 +31,20 @@ and tighten HIS words; I never write jokes from scratch or generate images or pe
 `~/community-video/tools-venv/bin/python ~/community-video/vtk/plan.py <project>/script.md`. Fix every check it lists,
 show Ross the plan.md (beats, shot list, "words heard"). That is sign-off 1 (words): `vtk/signoff.py approve P/project.yaml words`.
 Then he films; the edit goes through vtk (vo_cut, cards, gags, preflight, review_all).
+
+## Script craft (added 21 Dec 2026, after the S4D script v1 flopped)
+Read before writing any script or hook:
+- `references/tiktok-hook-formulas.md`: 10 three-layer hooks (spoken line, on-screen text, opening visual). Spoken and on-screen text are worded differently, because many people watch muted.
+- `references/tiktok-voice-rules.md`: banned phrases ("honestly?", "game-changer", "No X. No Y. Just Z."), one breath per line, 3–7 word cards, one ask.
+
+Structure every script like this (methods from short-form-script, viral-short-form and PostOnce tiktok-script-generator):
+1. **One takeaway** written down first. If you can't write a clean hook for it, the idea is weak, so fix the idea.
+2. **Hook 0–3 s:** one promise made by all three layers. No intro, no logo.
+3. **Stakes 3–8 s:** why it matters to the viewer, in one line.
+4. **Build-up:** 3–5 beats joined by "but/so", never "and then". Something rises with each beat (scale, surprise, stakes). Change the shot, card or punch-in every 2–4 s.
+5. **Second hook at about 60%**, where people start swiping away.
+6. **Payoff:** deliver what the hook promised. Ross's personal moment works best here, not in the opening.
+7. **One ask** (an easy comment question), with the last line looping back to the hook's word.
+- Give 5+ alternative hooks across different formulas, and tell Ross to film 2–3 and keep the one that holds best in the first 3 s.
+- Positive framing for work topics: lead with what's new, not old limits (Ross, 21 Dec).
+- Never invent numbers, results or quotes. Fact-check every claim against its source.
