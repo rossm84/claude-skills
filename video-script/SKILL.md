@@ -48,3 +48,17 @@ Structure every script like this (methods from short-form-script, viral-short-fo
 - Give 5+ alternative hooks across different formulas, and tell Ross to film 2–3 and keep the one that holds best in the first 3 s.
 - Positive framing for work topics: lead with what's new, not old limits (Ross, 21 Dec).
 - Never invent numbers, results or quotes. Fact-check every claim against its source.
+
+## 4. Storyboard + art direction (added 30 Dec 2026, after "visuals are bland" reviews)
+Borrowed from koda-stack (storyboard/art-direction agents), ai-video-storyboard-skill (per-shot fields) and
+agent-video-toolkit (brand packs). Do this BEFORE any render, between the beat sheet and Blender/compositing.
+1. **Brand pack first.** Pick or write `<project>/brand.yaml`: palette, fonts (Spotify Mix weights), caption style,
+   card/pill style, transition type, SFX palette, music track. Reuse an existing pack where one fits (e.g. a report's own look).
+2. **Storyboard table**, one row per 1.5-2 s: `time | spoken words | framing (wide/mid/close, Ross L/C/R) | main visual |
+   on-screen text (3-7 words) | motion (push-in, whip, shake, count-up) | transition | SFX`. Something changes every row;
+   no static hold over 2 s; punch-in on every punch word.
+3. **Literal visual per joke** (gag cut, prop, b-roll, UI mock). If Ross can't film it, plan how we make it (3D/composite).
+4. **Intro budget:** 4+ visual beats in the first 8 s, each on a spoken word. Open on the strongest visual, not a title.
+5. **Stats:** one headline number per beat, full-screen count-up; cards are a 0.5 s flash, not wallpaper.
+6. **Offer 3 visual directions** (brand-native kinetic type / phone-UI POV / sticker chaos) from the same timeline; Ross picks after filming.
+7. **Review blind:** Gemini once with NO context, once with context, plus personas; verify claims against frames.
