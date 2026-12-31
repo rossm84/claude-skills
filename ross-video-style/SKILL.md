@@ -19,6 +19,9 @@ Then the project's own RESUME.md / memory note if there is one.
   that isn't in the kit? Ask Ross, then add it to kit.yaml.
 - 540p previews until Ross says go (8-bit yuv420p).
 
+## 2b. Save time
+Follow "Time savers" in RULES.md: timing lock, then storyboard stills, then beat clips (re-render only changed beats), then a fresh-agent frame check.
+
 ## 3. Check
 Run the RULES.md review loop (preflight, review_all, persona pack for bigger changes). Verify every claim against frames.
 
